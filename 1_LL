@@ -1,0 +1,133 @@
+// ===================================================
+// PHASE 1 DEMO: LinkedList Foundation
+// Sirf Node class use karke manual LinkedList banate hain
+// (Abhi LinkedList class nahi banayi - wo Phase 2 mein banayenge)
+// ===================================================
+
+class Node {
+    int data;      // node ka value store karta hai
+    Node next;     // next node ka reference (address) store karta hai
+
+    // Constructor - jab naya node banega, next by default null hoga
+    Node(int data) {
+        this.data = data;
+        this.next = null;
+    }
+}
+
+public class Phase1Demo {
+
+    public static void main(String[] args) {
+
+        // ---------------------------------------------------
+        // STEP 1: Teen alag-alag Node objects banao
+        // Abhi teeno independent hain, koi connection nahi
+        // ---------------------------------------------------
+        Node first  = new Node(10);
+        Node second = new Node(20);
+        Node third  = new Node(30);
+
+        System.out.println("=== STEP 1: Nodes banaye (abhi disconnected) ===");
+        System.out.println("first.data  = " + first.data  + " | first.next  = " + first.next);
+        System.out.println("second.data = " + second.data + " | second.next = " + second.next);
+        System.out.println("third.data  = " + third.data  + " | third.next  = " + third.next);
+        System.out.println();
+
+        // ---------------------------------------------------
+        // STEP 2: Nodes ko connect karo using 'next' reference
+        // Yeh line hi LinkedList banati hai!
+        // ---------------------------------------------------
+        first.next = second;   // first ka next ab second ko point karega
+        second.next = third;   // second ka next ab third ko point karega
+        // third.next already null hai -> yeh tail hai
+
+        System.out.println("=== STEP 2: Connect kiya (first -> second -> third) ===");
+        System.out.println("first.next  points to node with data = " + first.next.data);
+        System.out.println("second.next points to node with data = " + second.next.data);
+        System.out.println("third.next  = " + third.next + "  (null matlab yeh tail hai)");
+        System.out.println();
+
+        // ---------------------------------------------------
+        // STEP 3: HEAD banate hain
+        // Head hamesha first node ko point karta hai
+        // Head ke through hi hum poori list access karenge
+        // ---------------------------------------------------
+        Node head = first;
+
+        System.out.println("=== STEP 3: Head set kiya ===");
+        System.out.println("head -> " + head.data);
+        System.out.println();
+
+        // ---------------------------------------------------
+        // STEP 4: TRAVERSAL - LinkedList ka HEART
+        // Head se shuru karke, jab tak null na aaye, aage badhte raho
+        // ---------------------------------------------------
+        System.out.println("=== STEP 4: Traverse karke print karo ===");
+        printList(head);
+        System.out.println();
+
+        // ---------------------------------------------------
+        // STEP 5: Manually ek naya node insert karte hain (beginning mein)
+        // Yeh dikhayega ki insertion mein sirf pointer change hota hai
+        // Array hota toh sab shift karna padta!
+        // ---------------------------------------------------
+        System.out.println("=== STEP 5: Beginning mein naya node (5) insert karo ===");
+        Node newNode = new Node(5);
+        newNode.next = head;   // naya node purane head ko point karega
+        head = newNode;        // head ab naye node ko point karega
+
+        System.out.print("List after insertion: ");
+        printList(head);
+        System.out.println();
+
+        // ---------------------------------------------------
+        // STEP 6: Size calculate karo (traversal based)
+        // ---------------------------------------------------
+        System.out.println("=== STEP 6: Size nikालो ===");
+        System.out.println("Size of LinkedList = " + getSize(head));
+        System.out.println();
+
+        // ---------------------------------------------------
+        // STEP 7: Search karo ek value
+        // ---------------------------------------------------
+        System.out.println("=== STEP 7: Search karo ===");
+        int searchValue = 20;
+        System.out.println(searchValue + " milta hai list mein? " + search(head, searchValue));
+    }
+
+    // Traversal pattern - LinkedList ka sabse important pattern
+    static void printList(Node head) {
+        Node temp = head;              // temp banaya taaki head safe rahe (head kabhi move mat karo!)
+        while (temp != null) {
+            System.out.print(temp.data);
+            if (temp.next != null) {
+                System.out.print(" -> ");
+            }
+            temp = temp.next;          // agle node pe jao
+        }
+        System.out.println(" -> null");
+    }
+
+    // Size calculate karna bhi traversal se hi hota hai
+    static int getSize(Node head) {
+        int count = 0;
+        Node temp = head;
+        while (temp != null) {
+            count++;
+            temp = temp.next;
+        }
+        return count;
+    }
+
+    // Search bhi traversal based hai - O(n)
+    static boolean search(Node head, int value) {
+        Node temp = head;
+        while (temp != null) {
+            if (temp.data == value) {
+                return true;
+            }
+            temp = temp.next;
+        }
+        return false;
+    }
+}
